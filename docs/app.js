@@ -7,7 +7,137 @@ if (themeToggle) {
   });
 }
 
-// --- 0. Documented ML Taxonomy & Explanations ---
+// --- 0A. Visual Classification of All 5 ML Learning Types ---
+const ML_TYPES = [
+  {
+    id: 'supervised',
+    title: '1. Supervised Learning',
+    signal: 'Labeled pairs (X, y)',
+    short: 'Learns X → y mapping directly from human/historical ground-truth labels.',
+    when: 'Use when you have accurate historical labels (X, y) and a clear prediction target (continuous number or discrete class). Avoid when labels are prohibitively expensive or don’t exist.',
+    examples: 'Spam email classification, Home price regression, Loan default risk, Medical diagnosis prediction.',
+    algos: 'Linear/Ridge/Lasso, Logistic Regression, k-NN, Naive Bayes, SVM, Decision Trees, Random Forest, Gradient Boosting.',
+    svg: `
+      <svg viewBox="0 0 460 190">
+        <rect x="10" y="10" width="440" height="170" rx="10" fill="rgba(15,23,42,0.35)" stroke="rgba(148,163,184,0.22)"/>
+        <line x1="65" y1="150" x2="225" y2="35" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <circle cx="85" cy="55" r="7" fill="#38bdf8"/><circle cx="115" cy="70" r="7" fill="#38bdf8"/><circle cx="95" cy="95" r="7" fill="#38bdf8"/>
+        <rect x="165" y="110" width="12" height="12" rx="2" fill="#34d399"/><rect x="195" y="95" width="12" height="12" rx="2" fill="#34d399"/><rect x="180" y="132" width="12" height="12" rx="2" fill="#34d399"/>
+        <text x="145" y="172" text-anchor="middle" fill="#94a3b8" font-size="11">Labeled classes (Circle vs Square) separated cleanly</text>
+        <rect x="265" y="42" width="165" height="36" rx="8" fill="#182142" stroke="#38bdf8"/><text x="347" y="64" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">Input X + Label y</text>
+        <text x="347" y="95" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">↓ Minimize Loss(ŷ, y)</text>
+        <rect x="265" y="108" width="165" height="36" rx="8" fill="#182142" stroke="#34d399"/><text x="347" y="130" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">Predict ŷ for New X</text>
+      </svg>`,
+  },
+  {
+    id: 'unsupervised',
+    title: '2. Unsupervised Learning',
+    signal: 'Unlabeled X only (no y)',
+    short: 'Discovers hidden clusters, density anomalies, or low-dim manifolds without labels.',
+    when: 'Use when NO target labels exist and your goal is customer/topic discovery, data compression (PCA), or outlier screening.',
+    examples: 'Customer segmentation, E-commerce basket grouping, Credit card anomaly flags, PCA sensor compression.',
+    algos: 'K-Means, DBSCAN, Agglomerative Clustering, GMM, PCA, t-SNE/UMAP, Isolation Forest.',
+    svg: `
+      <svg viewBox="0 0 460 190">
+        <rect x="10" y="10" width="440" height="170" rx="10" fill="rgba(15,23,42,0.35)" stroke="rgba(148,163,184,0.22)"/>
+        <ellipse cx="120" cy="70" rx="46" ry="34" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-dasharray="4 3"/>
+        <circle cx="105" cy="65" r="6" fill="#38bdf8"/><circle cx="130" cy="58" r="6" fill="#38bdf8"/><circle cx="124" cy="82" r="6" fill="#38bdf8"/>
+        <ellipse cx="290" cy="115" rx="54" ry="36" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-dasharray="4 3"/>
+        <circle cx="275" cy="112" r="6" fill="#34d399"/><circle cx="305" cy="104" r="6" fill="#34d399"/><circle cx="296" cy="128" r="6" fill="#34d399"/>
+        <circle cx="395" cy="48" r="6" fill="#f472b6"/><text x="395" y="66" text-anchor="middle" fill="#f472b6" font-size="10.5" font-weight="700">Outlier (-1)</text>
+        <text x="230" y="170" text-anchor="middle" fill="#94a3b8" font-size="11">All inputs arrive unlabeled; similarity groups them automatically</text>
+      </svg>`,
+  },
+  {
+    id: 'reinforcement',
+    title: '3. Reinforcement Learning',
+    signal: 'Sequential Reward rₜ',
+    short: 'An Agent learns a policy π(a|s) via trial-and-error actions inside an Environment.',
+    when: 'Use for sequential decision-making where today’s action changes future states and rewards may be delayed (explore vs exploit).',
+    examples: 'Dynamic ad/pricing bandits, Robotics locomotion, Game-playing AI (Chess/Go), Warehouse routing & bidding.',
+    algos: 'Multi-Armed Bandits (ε-greedy/UCB), Q-Learning, SARSA, Policy Gradient / Actor-Critic (PPO).',
+    svg: `
+      <svg viewBox="0 0 460 190">
+        <rect x="10" y="10" width="440" height="170" rx="10" fill="rgba(15,23,42,0.35)" stroke="rgba(148,163,184,0.22)"/>
+        <rect x="155" y="25" width="150" height="40" rx="10" fill="#182142" stroke="#38bdf8" stroke-width="2"/><text x="230" y="49" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Agent (Policy π)</text>
+        <rect x="155" y="120" width="150" height="40" rx="10" fill="#182142" stroke="#34d399" stroke-width="2"/><text x="230" y="144" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">Environment</text>
+        <path d="M305 45 L385 45 L385 140 L312 140" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+        <text x="392" y="96" fill="#fbbf24" font-size="11.5" font-weight="700">Action aₜ</text>
+        <path d="M155 140 L70 140 L70 45 L148 45" fill="none" stroke="#f472b6" stroke-width="2.2"/>
+        <text x="22" y="90" fill="#f472b6" font-size="11" font-weight="700">Reward rₜ₊₁</text>
+        <text x="22" y="105" fill="#38bdf8" font-size="11" font-weight="700">&amp; State sₜ₊₁</text>
+      </svg>`,
+  },
+  {
+    id: 'semisupervised',
+    title: '4. Semi-Supervised Learning',
+    signal: 'Tiny Labeled D_L + Huge Unlabeled D_U',
+    short: 'Seeds model on few expensive labels, then propagates confident pseudo-labels across D_U.',
+    when: 'Use when domain expert labeling costs are high (doctors, lawyers) while raw unlabeled logs/scans are cheap and abundant.',
+    examples: 'Medical X-ray / pathology triage, Legal contract review, Speech-to-text, Fraud investigator workflows.',
+    algos: 'Self-Training (Pseudo-Labeling), Label Propagation (k-NN Graph), Consistency Regularization.',
+    svg: `
+      <svg viewBox="0 0 460 190">
+        <rect x="10" y="10" width="440" height="170" rx="10" fill="rgba(15,23,42,0.35)" stroke="rgba(148,163,184,0.22)"/>
+        <rect x="25" y="34" width="125" height="48" rx="8" fill="#182142" stroke="#34d399"/><text x="87" y="55" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">Small Labeled (5%)</text><text x="87" y="71" text-anchor="middle" fill="#e2e8f0" font-size="10.5">Expert verified y</text>
+        <rect x="25" y="102" width="125" height="48" rx="8" fill="#182142" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="87" y="123" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">Huge Unlabeled (95%)</text><text x="87" y="139" text-anchor="middle" fill="#94a3b8" font-size="10.5">Raw scans / docs</text>
+        <text x="176" y="96" fill="#fbbf24" font-size="14" font-weight="700">→</text>
+        <rect x="200" y="52" width="230" height="82" rx="10" fill="#182142" stroke="#38bdf8"/>
+        <text x="315" y="76" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">Iterative Pseudo-Label Loop</text>
+        <text x="315" y="96" text-anchor="middle" fill="#e2e8f0" font-size="11">1. Fit teacher on 5% labeled</text>
+        <text x="315" y="112" text-anchor="middle" fill="#e2e8f0" font-size="11">2. Keep high-conf P(y|x) &gt; 0.9</text>
+        <text x="315" y="127" text-anchor="middle" fill="#34d399" font-size="11">3. Retrain on combined pool</text>
+      </svg>`,
+  },
+  {
+    id: 'selfsupervised',
+    title: '5. Self-Supervised Learning',
+    signal: 'Pretext Tasks from Raw X',
+    short: 'Masks or augments raw data so the data itself provides free supervision signals.',
+    when: 'Use at massive unlabeled scale (text/images/audio/graphs) to learn reusable embeddings before fine-tuning on small downstream tasks.',
+    examples: 'LLM Next-Token Prediction (GPT), BERT Masked Language Model, Contrastive Vision (SimCLR/CLIP), Audio wav2vec.',
+    algos: 'Masked Autoregressive/Token Modeling, Contrastive Learning (InfoNCE), Autoencoders / MAE.',
+    svg: `
+      <svg viewBox="0 0 460 190">
+        <rect x="10" y="10" width="440" height="170" rx="10" fill="rgba(15,23,42,0.35)" stroke="rgba(148,163,184,0.22)"/>
+        <rect x="25" y="34" width="180" height="36" rx="8" fill="#182142" stroke="#94a3b8"/><text x="115" y="56" text-anchor="middle" fill="#e2e8f0" font-size="11.5">"The [MASK] sat on the mat"</text>
+        <text x="224" y="57" fill="#38bdf8" font-size="14" font-weight="700">→</text>
+        <rect x="245" y="34" width="190" height="36" rx="8" fill="#182142" stroke="#34d399"/><text x="340" y="56" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">Predict "cat" (Free Label!)</text>
+        <rect x="25" y="102" width="180" height="44" rx="8" fill="#182142" stroke="#fbbf24"/><text x="115" y="122" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">Contrastive Views (Aug 1, Aug 2)</text><text x="115" y="137" text-anchor="middle" fill="#94a3b8" font-size="10">Same image crop vs different</text>
+        <text x="224" y="128" fill="#38bdf8" font-size="14" font-weight="700">→</text>
+        <rect x="245" y="102" width="190" height="44" rx="8" fill="#182142" stroke="#38bdf8"/><text x="340" y="122" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">Universal Embeddings z</text><text x="340" y="137" text-anchor="middle" fill="#e2e8f0" font-size="10">Fine-tune downstream w/ few labels</text>
+      </svg>`,
+  },
+];
+
+let activeMl5 = 'supervised';
+function renderMl5() {
+  document.getElementById('ml5Strip').innerHTML = ML_TYPES.map((m) => `
+    <button type="button" class="ml5-card ${m.id === activeMl5 ? 'active' : ''}" data-id="${m.id}">
+      <strong>${m.title}</strong>
+      <code>${m.signal}</code>
+      <span>${m.short}</span>
+    </button>
+  `).join('');
+  document.getElementById('ml5Strip').querySelectorAll('.ml5-card').forEach((btn) => {
+    btn.addEventListener('click', () => { activeMl5 = btn.dataset.id; renderMl5(); });
+  });
+
+  const cur = ML_TYPES.find((m) => m.id === activeMl5);
+  document.getElementById('ml5Detail').innerHTML = `
+    <div class="ml5-cols">
+      <div class="chart-wrap">${cur.svg}</div>
+      <div class="ml5-facts">
+        <div><b>Training Signal:</b> ${cur.signal}</div>
+        <div><b>When to Use:</b> ${cur.when}</div>
+        <div><b>Real Examples:</b> ${cur.examples}</div>
+        <div><b>Key Algorithms:</b> ${cur.algos}</div>
+      </div>
+    </div>
+  `;
+}
+
+// --- 1. Documented ML Taxonomy & Explanations ---
 const TAXONOMY = [
   { fam: 'Regression', name: 'Linear Regression (OLS)', eq: 'ŷ = wᵀx + b · min Σ(y − ŷ)²', params: 'None (or Polynomial degree)', pros: 'Fast, closed-form, interpretable weights', cons: 'Assumes linearity; sensitive to outliers', use: 'Price / demand baseline' },
   { fam: 'Regression', name: 'Ridge (L₂) & Lasso (L₁)', eq: 'Loss = MSE + λ‖w‖₂² (or λ‖w‖₁)', params: 'Regularization λ', pros: 'Controls overfitting; L₁ selects sparse features', cons: 'Requires standardized features', use: 'Wide correlated tabular features' },
@@ -21,9 +151,12 @@ const TAXONOMY = [
   { fam: 'Unsupervised', name: 'K-Means Clustering', eq: 'Assign nearest μₖ; update μₖ = mean(Cₖ)', params: 'k (Elbow / Silhouette)', pros: 'Simple, fast O(n·k) partitioning', cons: 'Assumes spherical equal clusters; needs k', use: 'Customer segmentation' },
   { fam: 'Unsupervised', name: 'DBSCAN', eq: 'Core points have ≥ min_samples within ε', params: 'Radius ε (eps), min_samples', pros: 'Finds arbitrary shapes + flags Noise (-1)', cons: 'Struggles with varying cluster densities', use: 'Geospatial hotspots & anomaly cleanup' },
   { fam: 'Unsupervised', name: 'PCA (Dim. Reduction)', eq: 'Project onto top eigenvectors of Cov(X)', params: 'n_components (variance %)', pros: 'Denoises, removes collinearity, visualizes', cons: 'Linear orthogonal combinations only', use: 'Feature compression & 2D plotting' },
+  { fam: 'Reinforcement', name: 'Q-Learning & Bandits', eq: 'Q(s,a) ← Q + α[r + γ max Q(s′,a′) − Q]', params: 'Learning rate α, γ, explore ε', pros: 'Learns optimal policy via reward feedback', cons: 'Sample-inefficient; reward hacking risk', use: 'Dynamic pricing, ad routing, robotics' },
+  { fam: 'Semi-Supervised', name: 'Pseudo-Labeling & Label Prop', eq: 'Train D_L → label confident D_U (p ≥ τ)', params: 'Confidence cutoff τ, graph k', pros: 'Uses 90%+ unlabeled data cheaply', cons: 'Confirmation bias if early errors lock in', use: 'Medical radiology scans, legal docs' },
+  { fam: 'Self-Supervised', name: 'Masked Pretext & Contrastive', eq: 'Predict masked patch/token or SimCLR cosine', params: 'Mask ratio, temperature τ', pros: 'Zero manual labels; transfers broadly', cons: 'High pretraining compute cost', use: 'LLM next-token, vision encoders' },
 ];
 
-const TAX_CATS = ['All', 'Regression', 'Classification', 'Ensemble', 'Unsupervised'];
+const TAX_CATS = ['All', 'Regression', 'Classification', 'Ensemble', 'Unsupervised', 'Reinforcement', 'Semi-Supervised', 'Self-Supervised'];
 let activeTax = 'All';
 document.getElementById('taxTabs').innerHTML = TAX_CATS.map((c) => `<button type="button" class="seg-btn ${c === 'All' ? 'active' : ''}" data-c="${c}">${c}</button>`).join('');
 document.getElementById('taxTabs').querySelectorAll('.seg-btn').forEach((b) => {
@@ -270,6 +403,7 @@ document.getElementById('unsupParamInput').addEventListener('input', renderUnsup
 document.getElementById('rocTauInput').addEventListener('input', renderRocAndKfold);
 document.getElementById('kfoldInput').addEventListener('input', renderRocAndKfold);
 
+renderMl5();
 renderTaxonomy();
 renderRegression();
 renderClassifier();

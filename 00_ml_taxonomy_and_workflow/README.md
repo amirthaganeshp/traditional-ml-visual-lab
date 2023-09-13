@@ -1,6 +1,18 @@
-# 00 · Traditional Machine Learning Taxonomy, Explanations & Workflow
+# 00 · Machine Learning Taxonomy, 5 Learning Types & Workflow
 
-## 1. Documented Classification of Traditional ML Algorithms
+## 0. Visual Classification: The 5 Types of Machine Learning
+
+| ML Paradigm | Training Signal | Visual / Flow | Classic Examples | When to Use |
+|---|---|---|---|---|
+| **1. Supervised Learning** | Labeled pairs `(X, y)` | `[Features X] → Model → ŷ` vs `True y` | House price prediction, Spam classification, Credit risk, Churn | You have clean historical labels `(X, y)` and a clear target metric |
+| **2. Unsupervised Learning** | Unlabeled `X` only | `[Raw X] → Grouping / Compression` | Customer segmentation, Topic clustering, PCA, Fraud outlier detection | No labels exist; you want hidden structure, clusters, or compression |
+| **3. Reinforcement Learning (RL)** | Sequential `Reward rₜ` from actions | `Agent → Action aₜ → Env → State sₜ₊₁ + Reward rₜ` | Game AI, Robotics control, Dynamic pricing, Bandits / Routing | Decisions happen sequentially over time with delayed reward feedback |
+| **4. Semi-Supervised Learning** | Few labeled `D_L` + huge unlabeled `D_U` | `Train on D_L → Confident Pseudo-Labels on D_U → Retrain` | Radiology scan triage, Web doc classification, Audio transcription | Labeling is costly/expert-gated (doctors/lawyers) while unlabeled data is plentiful |
+| **5. Self-Supervised Learning** | Pretext tasks derived from raw `X` | `Mask / Augment X → Model predicts hidden part → Embeddings` | LLM next-token prediction, BERT masking, Contrastive vision (SimCLR) | Huge unlabeled text/image/event corpora where pretraining features transfers to many tasks |
+
+---
+
+## 1. Documented Classification of Classical & Modern ML Algorithms
 
 Every classical Machine Learning algorithm fits into **Supervised**, **Unsupervised**, or **Evaluation / Model Selection**:
 
@@ -20,6 +32,9 @@ Every classical Machine Learning algorithm fits into **Supervised**, **Unsupervi
 | **Unsupervised · Hierarchy** | **Agglomerative Clustering** | Bottom-up merging by single/complete/Ward linkage | `n_clusters`, `linkage` | Produces full Dendrogram hierarchy | `O(n²)`–`O(n³)` memory & time | Taxonomy discovery |
 | **Unsupervised · Dim. Reduction** | **PCA (Principal Components)** | Orthogonal directions maximizing captured variance | `n_components` | Decorrelates features, compresses & denoise data | Linear projections only; requires scaling | Visualization, compression |
 | **Unsupervised · Anomaly** | **Isolation Forest / Z-Score** | Shorter random split path = easier-to-isolate anomaly | `contamination` | Linear scaling without labeled anomalies | Must tune threshold cleanly | Fraud/sensor anomaly flags |
+| **Reinforcement Learning** | **Q-Learning / Multi-Armed Bandit** | Update value `Q(s,a)` toward `r + γ max Q(s',a')` | Learning rate `α`, discount `γ`, exploration `ε` | Learns optimal policy from trial-and-error feedback | Sample-inefficient; reward hacking risk | Dynamic pricing, ad routing, robotics |
+| **Semi-Supervised Learning** | **Self-Training / Label Propagation** | Label confident unlabeled points; smooth graph labels | Confidence threshold `τ`, graph `k` | Boosts accuracy with tiny labeled set + large pool | Confirmation bias if initial model errs | Medical scan triage, legal review |
+| **Self-Supervised Learning** | **Masked Pretext / Contrastive (SimCLR)** | Predict masked tokens/patches or match augmented views | Temperature `τ`, mask ratio | Learns universal representations without manual labels | Heavy compute to pretrain from scratch | LLM/vision foundation representations |
 
 ---
 

@@ -8,7 +8,7 @@ Documented taxonomy, pure-Python implementations, and an interactive visual play
 
 | Module | Concepts Covered | Code / Guide |
 |---|---|---|
-| `00_ml_taxonomy_and_workflow` | Documented classification matrix (14 classical ML algorithms), hyperparameters, pros/cons, and leakage-free train/val/test workflow | [README.md](00_ml_taxonomy_and_workflow/README.md) |
+| `00_ml_taxonomy_and_workflow` | Visual classification of all 5 ML types (Supervised, Unsupervised, Reinforcement, Semi-Supervised, Self-Supervised), 17 algorithms, examples & when-to-use guide | [README.md](00_ml_taxonomy_and_workflow/README.md) |
 | `01_supervised_ml` | OLS/Ridge (`L₂`) Regression, Logistic Regression (GD), k-NN, Gaussian Naive Bayes, Decision Stump (Gini), Bagged Trees | [supervised.py](src/ml_lab/supervised.py) |
 | `02_unsupervised_ml` | K-Means + Silhouette Score, DBSCAN (core/border/noise), 2D PCA principal direction & variance explained | [unsupervised.py](src/ml_lab/unsupervised.py) |
 | `03_model_evaluation` | Disjoint Train/Val/Test split, K-Fold CV, Confusion Matrix (`TP/FP/TN/FN`), Precision/Recall/F1, ROC-AUC | [evaluation.py](src/ml_lab/evaluation.py) |
