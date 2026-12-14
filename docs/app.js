@@ -403,6 +403,17 @@ document.getElementById('unsupParamInput').addEventListener('input', renderUnsup
 document.getElementById('rocTauInput').addEventListener('input', renderRocAndKfold);
 document.getElementById('kfoldInput').addEventListener('input', renderRocAndKfold);
 
+const ML_TREE = 'https://github.com/amirthaganeshp/traditional-ml-visual-lab/tree/main';
+const ML_BLOB = 'https://github.com/amirthaganeshp/traditional-ml-visual-lab/blob/main';
+const ML_MODS = [
+  ['00_ml_taxonomy_and_workflow', 'Full 5 ML Types + 17-Algorithm Matrix & Workflow Guide', `${ML_TREE}/00_ml_taxonomy_and_workflow`],
+  ['src/ml_lab/supervised.py', 'OLS, Ridge (L2), Logistic Regression, k-NN, Naive Bayes, CART & Bagging', `${ML_BLOB}/src/ml_lab/supervised.py`],
+  ['src/ml_lab/unsupervised.py', 'K-Means (+ Silhouette), DBSCAN density clustering & closed-form PCA', `${ML_BLOB}/src/ml_lab/unsupervised.py`],
+  ['src/ml_lab/evaluation.py', 'Train/Val/Test split, K-Fold CV, Confusion Matrix & ROC-AUC', `${ML_BLOB}/src/ml_lab/evaluation.py`],
+  ['tests/test_ml_lab.py', 'Unit tests verifying all supervised, unsupervised & evaluation code', `${ML_BLOB}/tests/test_ml_lab.py`],
+];
+document.getElementById('mlModGrid').innerHTML = ML_MODS.map(([m, d, url]) => `<a class="tax-card" href="${url}" target="_blank" rel="noopener"><strong>${m} ↗</strong><div class="tax-meta">${d}</div></a>`).join('');
+
 renderMl5();
 renderTaxonomy();
 renderRegression();
