@@ -1,18 +1,19 @@
 # Traditional Machine Learning Visual Lab
 
-Documented taxonomy, pure-Python implementations, and an interactive visual playground covering **Traditional Machine Learning**: Supervised Regression, Supervised Classification, Tree Ensembles, Unsupervised Clustering & PCA, and Evaluation Metrics.
+Documented taxonomy, segmented Markdown handbooks, pure-Python reference implementations, and an interactive **GitHub Pages Visual Lab** covering **Traditional Machine Learning**: the 5 ML Paradigms, Supervised Regression (`OLS / Ridge L₂ / Lasso L₁`) & Bias-Variance, Classification Boundaries & Confusion Matrix, Ensembles, **Unsupervised Learning (6 interactive real-world applications)**, and Leakage-Free Evaluation.
 
 **Live Interactive Visual Lab:** https://amirthaganeshp.github.io/traditional-ml-visual-lab/
 
-## Modules
+## Modules & Handbooks
 
-| Module | Concepts Covered | Code / Guide |
+| Module | Concepts Covered | Guide / Code |
 |---|---|---|
-| `00_ml_taxonomy_and_workflow` | Visual classification of all 5 ML types (Supervised, Unsupervised, Reinforcement, Semi-Supervised, Self-Supervised), 17 algorithms, examples & when-to-use guide | [README.md](00_ml_taxonomy_and_workflow/README.md) |
-| `01_supervised_ml` | OLS/Ridge (`L₂`) Regression, Logistic Regression (GD), k-NN, Gaussian Naive Bayes, Decision Stump (Gini), Bagged Trees | [supervised.py](src/ml_lab/supervised.py) |
-| `02_unsupervised_ml` | K-Means + Silhouette Score, DBSCAN (core/border/noise), 2D PCA principal direction & variance explained | [unsupervised.py](src/ml_lab/unsupervised.py) |
-| `03_model_evaluation` | Disjoint Train/Val/Test split, K-Fold CV, Confusion Matrix (`TP/FP/TN/FN`), Precision/Recall/F1, ROC-AUC | [evaluation.py](src/ml_lab/evaluation.py) |
-| `docs/` | Interactive browser visualizer: Documented Algorithm Taxonomy Classifier, Polynomial + Ridge Bias-Variance Lab, Classifier Boundary + Confusion Matrix, Bagging vs Boosting, K-Means/DBSCAN/PCA, and ROC/K-Fold CV | [index.html](docs/index.html) |
+| `00_ml_taxonomy_and_workflow` | 5 ML Paradigms diagram, 23-algorithm classification matrix, OLS vs Ridge (`L₂`) vs Lasso (`L₁`) & Bias-Variance overfitting guide | [README.md](00_ml_taxonomy_and_workflow/README.md) · [01_5_ml_paradigms_and_regression_regularization.md](00_ml_taxonomy_and_workflow/01_5_ml_paradigms_and_regression_regularization.md) |
+| `01_unsupervised_learning_playbook` | **Association Rule Mining** (`Apriori`, `FP-Growth`, `Eclat`), **Customer Segmentation** (`RFM + K-Means`), **Anomaly Detection** (Fraud, Cyber, Equipment), **Recommendation Systems**, **Image/Text Clustering**, **Social Network Analysis**, & **PCA Covariance Ellipse** | [README.md](01_unsupervised_learning_playbook/README.md) |
+| `src/ml_lab/supervised.py` | OLS / Ridge (`L₂`) Regression, Logistic Regression (GD), k-NN, Gaussian Naive Bayes, Decision Stump (Gini), Bagged Trees | [supervised.py](src/ml_lab/supervised.py) |
+| `src/ml_lab/unsupervised.py` | K-Means (+ Silhouette), DBSCAN, 2D PCA, Apriori Association Rules, Z-Score Anomaly Detection, Cosine Collaborative Recommendations, Social Network Communities | [unsupervised.py](src/ml_lab/unsupervised.py) |
+| `src/ml_lab/evaluation.py` | Disjoint Train/Val/Test split, K-Fold CV, Confusion Matrix (`TP/FP/TN/FN`), Precision/Recall/F1, ROC-AUC | [evaluation.py](src/ml_lab/evaluation.py) |
+| `docs/` | Interactive browser playground for every topic above | [index.html](docs/index.html) |
 
 ## Quickstart
 

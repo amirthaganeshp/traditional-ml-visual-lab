@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Traditional Machine Learning Visual Lab</title>
-  <meta name="description" content="Documented classification of Traditional Machine Learning algorithms with interactive visualizers for Regression/Bias-Variance, Logistic/kNN/Tree/SVM Boundaries, Confusion Matrix, Bagging vs Boosting, K-Means/DBSCAN/PCA, and ROC-AUC.">
+  <meta name="description" content="Clear visual explainer for Traditional Machine Learning: 5 ML Types, OLS/Ridge/Lasso Overfitting, Classification Boundaries, Unsupervised Clustering & PCA Ellipse, Association Rules, Customer Segmentation, Anomaly Detection, Recommendations, Text/Image Clustering & Social Network Analysis.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261217b">
   <script>
     try {
       var saved = localStorage.getItem('theme');
@@ -33,26 +33,27 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Classical Machine Learning · Documented Taxonomy + Visual Playgrounds</p>
+      <p class="eyebrow">Classical Machine Learning · Supervised + Complete Unsupervised Playbook</p>
       <h1>Traditional Machine Learning Visually Explained</h1>
       <p class="lead">
-        Explore how every classical ML family is classified (<strong>Supervised Regression</strong>, <strong>Supervised Classification</strong>, <strong>Ensembles</strong>, <strong>Unsupervised Clustering &amp; PCA</strong>, and <strong>Leakage-Free Evaluation</strong>), with plain-English explanations, equations, and interactive visualizations.
+        Easy-to-use interactive playgrounds for <strong>All 5 ML Paradigms</strong>, <strong>OLS / Ridge (L₂) / Lasso (L₁)</strong>, <strong>Classification &amp; Ensembles</strong>, <strong>K-Means / DBSCAN / 2D PCA Ellipse</strong>, and all <strong>6 Real-World Unsupervised Applications</strong> (Association Rules, Customer Segmentation, Anomaly Detection, Recommendations, Image/Text Clustering, and Social Networks).
       </p>
       <div class="nav-pills">
-        <a href="#sec-types">0. 5 ML Learning Types</a>
-        <a href="#sec-tax">1. Algorithm Reference</a>
-        <a href="#sec-reg">2. Regression &amp; Bias-Variance</a>
-        <a href="#sec-clf">3. Classification &amp; Confusion Matrix</a>
-        <a href="#sec-ens">4. Bagging vs Boosting</a>
-        <a href="#sec-unsup">5. K-Means, DBSCAN &amp; PCA</a>
+        <a href="#sec-types">0. 5 ML Paradigms</a>
+        <a href="#sec-tax">1. Algorithm Cheat Sheet</a>
+        <a href="#sec-reg">2. OLS / Ridge / Lasso</a>
+        <a href="#sec-clf">3. Classification</a>
+        <a href="#sec-unsup">4. K-Means, DBSCAN &amp; PCA</a>
+        <a href="#sec-unsup-apps">5. Unsupervised Playbook (6 Labs)</a>
         <a href="#sec-eval">6. ROC-AUC &amp; K-Fold CV</a>
+        <a href="#sec-mods">7. Handbooks &amp; Code</a>
       </div>
     </section>
 
     <section id="sec-types" class="panel section">
       <div class="sec-head">
-        <h2>0. Visual Classification of Machine Learning: All 5 Learning Types (Examples &amp; When to Use)</h2>
-        <p>Click any ML paradigm card to inspect its visual learning loop, data signal, real-world examples, and when to choose it.</p>
+        <h2>0. Visual Classification of Machine Learning: All 5 Learning Types</h2>
+        <p>Click any ML paradigm card to inspect its visual loop, training signal, examples, and when to use it.</p>
       </div>
       <div id="ml5Strip" class="ml5-strip"></div>
       <div id="ml5Detail" class="ml5-detail"></div>
@@ -61,8 +62,8 @@
     <section id="sec-tax" class="panel section">
       <div class="sec-head row-between">
         <div>
-          <h2>1. Documented Algorithm Classification (Examples, Math &amp; When to Use)</h2>
-          <p>Filter algorithms by paradigm to compare equations, hyperparameters, strengths, and ideal use cases.</p>
+          <h2>1. Algorithm Quick Reference (Click a Category Filter)</h2>
+          <p>Compare supervised, ensemble, and unsupervised families (including Apriori, FP-Growth, Eclat, Isolation Forest, Collaborative Filtering &amp; SNA).</p>
         </div>
         <div id="taxTabs" class="seg-buttons"></div>
       </div>
@@ -71,18 +72,25 @@
 
     <section class="section two-col">
       <div id="sec-reg" class="panel">
-        <div class="sec-head">
-          <h2>1. Supervised Regression: Underfit vs Sweet Spot vs Overfit + Ridge (L₂)</h2>
-          <p>Adjust polynomial degree and Ridge penalty <code>λ</code> to observe the Bias–Variance tradeoff on train vs holdout points.</p>
+        <div class="sec-head row-between">
+          <div>
+            <h2>2. OLS vs Ridge (L₂) vs Lasso (L₁) &amp; Overfitting Curve</h2>
+            <p>Toggle regularization family and polynomial degree to watch Train vs Holdout MSE and weight shrinkage.</p>
+          </div>
+          <select id="regPenaltyMode" aria-label="Regularization mode">
+            <option value="ols">OLS (Unconstrained)</option>
+            <option value="ridge" selected>Ridge (L₂ Weight Shrinkage)</option>
+            <option value="lasso">Lasso (L₁ Sparse Feature Zeroing)</option>
+          </select>
         </div>
         <div class="controls-grid">
           <label class="ctrl-box">
-            <span class="ctrl-top"><span>Model Complexity (Degree)</span><strong id="regDegVal">2</strong></span>
-            <input id="regDegInput" type="range" min="1" max="5" step="1" value="2">
+            <span class="ctrl-top"><span>Polynomial Complexity (Degree)</span><strong id="regDegVal">3</strong></span>
+            <input id="regDegInput" type="range" min="1" max="5" step="1" value="3">
           </label>
           <label class="ctrl-box">
-            <span class="ctrl-top"><span>Ridge Regularization (λ)</span><strong id="regLamVal">0.5</strong></span>
-            <input id="regLamInput" type="range" min="0" max="10" step="0.5" value="0.5">
+            <span class="ctrl-top"><span>Penalty Strength (λ)</span><strong id="regLamVal">1.0</strong></span>
+            <input id="regLamInput" type="range" min="0" max="10" step="0.5" value="1.0">
           </label>
         </div>
         <div id="regChart" class="chart-wrap"></div>
@@ -92,8 +100,8 @@
       <div id="sec-clf" class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>2. Classification Boundaries &amp; Live Confusion Matrix</h2>
-            <p id="clfDesc">Switch classifier family and adjust decision threshold or k to inspect Decision Boundary + TP/FP/TN/FN.</p>
+            <h2>3. Classification Boundaries &amp; Live Confusion Matrix</h2>
+            <p id="clfDesc">Switch classifier family and threshold to inspect Decision Boundary + TP/FP/TN/FN.</p>
           </div>
           <select id="clfAlgo" aria-label="Classifier model">
             <option value="logreg" selected>Logistic Regression (Linear Boundary)</option>
@@ -122,8 +130,8 @@
     <section class="section two-col">
       <div id="sec-ens" class="panel">
         <div class="sec-head">
-          <h2>3. Ensembles: Bagging (Random Forest) vs Gradient Boosting</h2>
-          <p>Slide estimator count <code>T</code> to see Bagging smooth variance while Boosting drives training loss exponentially toward zero.</p>
+          <h2>3B. Ensembles: Bagging (Random Forest) vs Gradient Boosting</h2>
+          <p>Slide estimator count <code>T</code> to see Bagging flatten variance while Boosting shrinks train error quickly.</p>
         </div>
         <label class="ctrl-box" style="display:block;margin-bottom:10px;">
           <span class="ctrl-top"><span>Number of Trees / Rounds (T)</span><strong id="ensTVal">15</strong></span>
@@ -136,13 +144,13 @@
       <div id="sec-unsup" class="panel">
         <div class="sec-head row-between">
           <div>
-            <h2>4. Unsupervised: K-Means, DBSCAN Density &amp; PCA</h2>
-            <p id="unsupDesc">Switch algorithms to inspect centroid partitions, noise rejection, or orthogonal PC1 variance axis.</p>
+            <h2>4. Unsupervised Core: K-Means, DBSCAN &amp; 2D Covariance PCA</h2>
+            <p id="unsupDesc">Inspect centroid partitions, noise rejection, or the 2σ Covariance Ellipse with PC1 &amp; PC2 axes.</p>
           </div>
           <select id="unsupMode" aria-label="Unsupervised mode">
             <option value="kmeans" selected>K-Means (Centroid Partition)</option>
             <option value="dbscan">DBSCAN (Density + Noise Outliers)</option>
-            <option value="pca">PCA (Principal Axis PC1)</option>
+            <option value="pca">PCA &amp; 2D Covariance Ellipse (PC1/PC2)</option>
           </select>
         </div>
         <label class="ctrl-box" style="display:block;margin-bottom:10px;">
@@ -154,15 +162,24 @@
       </div>
     </section>
 
+    <section id="sec-unsup-apps" class="panel section">
+      <div class="sec-head">
+        <h2>5. Unsupervised Applications Playbook (6 Clear Interactive Labs)</h2>
+        <p>Pick any real-world unsupervised use case below to adjust parameters, inspect live results, and understand when to apply it.</p>
+      </div>
+      <div id="unsupAppTabs" class="seg-buttons"></div>
+      <div id="unsupAppPanel" class="ml5-detail"></div>
+    </section>
+
     <section id="sec-eval" class="panel section">
       <div class="sec-head">
-        <h2>5. Model Evaluation: ROC Curve (AUC) &amp; Leakage-Free K-Fold Cross-Validation</h2>
-        <p>Move the classifier cutoff along the ROC curve and inspect disjoint K-Fold validation splits (fit preprocessing strictly inside Train folds!).</p>
+        <h2>6. Model Evaluation: ROC Curve (AUC) &amp; Leakage-Free K-Fold Cross-Validation</h2>
+        <p>Move threshold <code>τ</code> along the ROC curve and inspect disjoint K-Fold validation splits.</p>
       </div>
       <div class="two-col">
         <div>
           <label class="ctrl-box" style="display:block;margin-bottom:10px;">
-            <span class="ctrl-top"><span>Classification Operating Point Threshold (τ)</span><strong id="rocTauVal">0.50</strong></span>
+            <span class="ctrl-top"><span>Classification Cutoff Threshold (τ)</span><strong id="rocTauVal">0.50</strong></span>
             <input id="rocTauInput" type="range" min="0.05" max="0.95" step="0.05" value="0.5">
           </label>
           <div id="rocChart" class="chart-wrap"></div>
@@ -174,14 +191,14 @@
             <input id="kfoldInput" type="range" min="3" max="8" step="1" value="5">
           </label>
           <div id="kfoldWrap"></div>
-          <div class="meta-bar">Every sample acts as Validation exactly once; scalers &amp; encoders fit ONLY on blue Train folds.</div>
+          <div class="meta-bar">Every sample validates once; scalers &amp; encoders fit ONLY on Train folds.</div>
         </div>
       </div>
     </section>
 
-    <section class="panel section">
+    <section id="sec-mods" class="panel section">
       <div class="sec-head">
-        <h2>6. Repository Modules &amp; Source Code (Click to Open on GitHub)</h2>
+        <h2>7. Segmented Markdown Handbooks &amp; Python Source Code (Click to Open on GitHub)</h2>
       </div>
       <div id="mlModGrid" class="tax-grid"></div>
     </section>
@@ -191,6 +208,6 @@
     <span>Built from <a href="https://github.com/amirthaganeshp/traditional-ml-visual-lab" target="_blank" rel="noopener">traditional-ml-visual-lab</a> · Amirtha Ganesh Pugazhendhi</span>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261217b" defer></script>
 </body>
 </html>

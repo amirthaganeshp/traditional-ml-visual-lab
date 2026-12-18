@@ -18,7 +18,16 @@ from ml_lab.supervised import (
     fit_ridge_1d,
     gini_impurity,
 )
-from ml_lab.unsupervised import dbscan, kmeans, pca_2d, silhouette_score
+from ml_lab.unsupervised import (
+    apriori_association_rules,
+    cosine_item_recommendations,
+    dbscan,
+    kmeans,
+    pca_2d,
+    silhouette_score,
+    social_network_degree_communities,
+    zscore_anomaly_scores,
+)
 
 
 def test_supervised_regression_classification_and_ensemble() -> None:
@@ -76,3 +85,33 @@ def test_evaluation_splits_kfold_cm_and_roc() -> None:
     roc = roc_auc_curve([0, 0, 1, 1], [0.1, 0.35, 0.75, 0.9])
     assert roc["auc"] == 1.0
     assert main(["summary"]) == 0
+
+
+def test_unsupervised_applications_rules_anomalies_recs_and_sna() -> None:
+    txs = [
+        ["Bread", "Milk", "Butter"],
+        ["Bread", "Milk"],
+        ["Bread", "Butter"],
+        ["Coffee", "Sugar"],
+        ["Bread", "Milk", "Coffee"],
+    ]
+    rules = apriori_association_rules(txs, min_support=0.4, min_confidence=0.6)
+    assert any(r["antecedent"] == "Milk" and r["consequent"] == "Bread" for r in rules)
+
+    pts = [(1.0, 1.0), (1.2, 0.9), (0.8, 1.1), (1.1, 1.2), (12.0, 12.0)]
+    anom = zscore_anomaly_scores(pts, threshold=1.5)
+    assert 4 in anom["anomalies"]
+
+    ratings = {
+        "Alice": {"Sci-Fi": 5.0, "Tech Book": 4.0},
+        "Bob": {"Sci-Fi": 5.0, "Tech Book": 4.5, "GPU Guide": 5.0},
+        "Carol": {"Romance": 5.0, "Comedy": 4.0},
+    }
+    recs = cosine_item_recommendations(ratings, "Alice", top_k=1)
+    assert recs and recs[0]["item"] == "GPU Guide"
+
+    sna = social_network_degree_communities(
+        [("Ada", "Grace"), ("Ada", "Alan"), ("Grace", "Alan"), ("Linus", "Ken")]
+    )
+    assert sna["top_influencer"] == "Ada"
+    assert len(sna["communities"]) == 2
