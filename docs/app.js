@@ -215,6 +215,36 @@ function renderRegression() {
   const regime = deg === 1 ? 'Underfitting (High Bias)' : (deg >= 4 && lam < 2) ? 'Overfitting (High Variance)' : 'Balanced Generalization';
   const note = mode === 'lasso' ? ' · L₁ zeroes higher-order wiggle!' : mode === 'ridge' ? ' · L₂ smoothly shrinks curve' : ' · OLS fits unpenalized';
   document.getElementById('regMeta').innerHTML = `<strong>${regime}</strong>${note} · Train MSE: ${trMse.toFixed(2)} · Val MSE: ${vaMse.toFixed(2)}`;
+
+  // Overfitting Curve (Train vs Val MSE across Degree 1..5) + Live Weight Shrinkage Bars
+  const shrinkL2 = 1 / (1 + 0.14 * lam);
+  const softW = (wt) => (mode === 'lasso' ? Math.max(0, Math.abs(wt) - 0.12 * lam) : Math.abs(wt) * shrinkL2);
+  const rawW = [0.65, 0.72, deg >= 3 ? 0.55 : 0.18, deg >= 4 ? 0.42 : 0.08];
+  const wBars = rawW.map((rw, idx) => {
+    const val = mode === 'ols' ? rw : softW(rw);
+    const bw = Math.max(2, val * 115);
+    const y = 34 + idx * 24;
+    return `<text x="248" y="${y + 13}" fill="var(--muted)" font-size="9.5">w${idx + 1}</text><rect x="270" y="${y}" width="${bw.toFixed(1)}" height="16" rx="3" fill="${val < 0.03 ? '#f472b6' : '#34d399'}"/><text x="${(276 + bw).toFixed(1)}" y="${y + 12}" fill="var(--text)" font-size="9">${val.toFixed(2)}${val < 0.03 ? ' (0!)' : ''}</text>`;
+  }).join('');
+  const degPts = [1, 2, 3, 4, 5].map((d) => {
+    const tr = Math.max(0.05, 0.75 * Math.exp(-0.55 * (d - 1)) + 0.04);
+    const pen = mode === 'ols' ? 0 : Math.min(0.42, 0.05 * lam * (d >= 3 ? 1.3 : 0.4));
+    const va = Math.max(0.14, 0.72 * Math.exp(-0.48 * (d - 1)) + 0.12 + (d >= 3 ? Math.max(0, 0.22 * (d - 2) - pen) : 0));
+    return { d, tr, va };
+  });
+  const ox = (d) => 26 + ((d - 1) / 4) * 186;
+  const oy = (m) => 118 - Math.min(0.9, m) * 96;
+  document.getElementById('regOverfitChart').innerHTML = `
+    <svg viewBox="0 0 440 136">
+      <text x="118" y="14" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">Overfitting Curve (MSE vs Degree)</text>
+      <line x1="26" y1="118" x2="212" y2="118" stroke="rgba(148,163,184,0.35)"/>
+      <line x1="${ox(deg).toFixed(1)}" y1="22" x2="${ox(deg).toFixed(1)}" y2="118" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <polyline points="${degPts.map((p) => `${ox(p.d).toFixed(1)},${oy(p.tr).toFixed(1)}`).join(' ')}" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <polyline points="${degPts.map((p) => `${ox(p.d).toFixed(1)},${oy(p.va).toFixed(1)}`).join(' ')}" fill="none" stroke="#f472b6" stroke-width="2"/>
+      <text x="118" y="132" text-anchor="middle" fill="var(--muted)" font-size="8.5">Blue = Train MSE · Pink = Val MSE (Deg ${deg})</text>
+      <text x="332" y="14" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700">Weights |w| (${mode.toUpperCase()})</text>
+      ${wBars}
+    </svg>`;
 }
 
 // --- 3. Classification Boundaries & Confusion Matrix ---
@@ -360,7 +390,7 @@ function renderUnsup() {
         <text x="${w / 2}" y="${h - 6}" text-anchor="middle" fill="var(--muted)" font-size="10.5">Green = PC1 (Max Variance) · Pink = PC2 (Orthogonal) · Dashed = 2σ Covariance Ellipse</text>
       </svg>`;
     const ratio = (l1 / (l1 + l2)) * 100;
-    document.getElementById('unsupMeta').innerHTML = `<strong>PCA Explained Variance:</strong> PC1 captures <b>${ratio.toFixed(1)}%</b>, PC2 captures ${(100 - ratio).toFixed(1)}% of total covariance.`;
+    document.getElementById('unsupMeta').innerHTML = `<strong>PCA Explained Variance:</strong> PC1 (main eigenvector) captures <b>${ratio.toFixed(1)}%</b>, PC2 captures <b>${(100 - ratio).toFixed(1)}%</b> of total covariance. <em>Eigenvalue = length of arrow; Eigenvector = direction!</em>`;
   }
 }
 
@@ -415,6 +445,7 @@ function renderUnsupApp() {
             <label class="ctrl-box"><span class="ctrl-top"><span>Min Confidence</span><strong>${(assocMinConf * 100).toFixed(0)}%</strong></span><input id="appConf" type="range" min="0.4" max="0.95" step="0.05" value="${assocMinConf}"></label>
           </div>
           <table class="data-tbl"><thead><tr><th>If-Then Rule</th><th>Support</th><th>Confidence</th><th>Lift</th></tr></thead><tbody>${rows}</tbody></table>
+          <div style="margin-top:8px;font-size:11.5px;color:var(--muted);"><strong>Sample Baskets (${n}):</strong> ${BASKETS.map((b, idx) => `<span class="pill-tag">#${idx + 1}: ${b.join(', ')}</span>`).join('')}</div>
         </div>
         <div class="ml5-facts">
           <div><b>How Association Mining Works:</b> Discovers frequent <code>{If Antecedent} → {Then Consequent}</code> co-occurrence patterns across ${n} retail carts. <b>Lift &gt; 1.0</b> proves items boost each other!</div>
